@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ek Chhoti Si Sorry 💗</title>
+<style>
+:root{--pink:#f6a9bd;--deep:#b94d70;--cream:#fff8f2;--ink:#563d48}
+*{box-sizing:border-box}
+body{margin:0;font-family: "Trebuchet MS", Arial, sans-serif;background:linear-gradient(135deg,#fff0f4,#fff8e9);color:var(--ink);min-height:100vh}
+main{width:min(100% - 28px,520px);margin:0 auto;padding:26px 0 42px}
+.page{display:none;min-height:85vh;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:18px;animation:fade .5s ease}
+.page.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(1.8rem,7vw,2.5rem);margin:0;color:var(--deep)}
+h2{margin:0;color:var(--deep);font-size:1.5rem}
+p{line-height:1.6;margin:0;font-size:1.02rem}
+.small{font-size:.9rem;opacity:.8}
+.card{background:#ffffffd9;border:1px solid #f4cbd6;border-radius:25px;padding:25px 20px;width:100%;box-shadow:0 12px 35px #c66b8520}
+button{border:0;border-radius:999px;background:var(--deep);color:white;padding:13px 22px;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #873751;transition:.15s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #873751}
+button:disabled{opacity:.45;cursor:not-allowed}
+.door{font-size:7rem;cursor:pointer;user-select:none;transition:transform .25s}
+.door.bump{animation:knock .28s}
+@keyframes knock{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg) translateX(-4px)}70%{transform:rotate(5deg) translateX(4px)}}
+.board{background:#f7e6bd;border:5px solid #9c704d;border-radius:12px;padding:13px 18px;display:inline-block;font-weight:800;line-height:1.5;box-shadow:0 5px 0 #d2b184}
+.counter{font-weight:800;color:var(--deep)}
+.clouds{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%}
+.cloud{background:#dce5f2;border-radius:50px;padding:22px 8px;font-size:2rem;cursor:pointer;box-shadow:inset 0 -5px #c1ccdd;transition:.25s}
+.cloud span{display:block;font-size:.8rem;color:#536176}
+.cloud.gone{opacity:0;transform:scale(.2) rotate(25deg);pointer-events:none}
+.coupon{width:100%;max-width:330px;height:180px;border:3px dashed #d48b45;border-radius:18px;background:repeating-linear-gradient(45deg,#fff0c9,#fff0c9 12px,#ffe7ad 12px,#ffe7ad 24px);position:relative;overflow:hidden;display:grid;place-items:center;margin:auto}
+.couponText{position:relative;z-index:1;pointer-events:none}
+#scratch{position:absolute;inset:0;z-index:2;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.couponText{padding:15px;font-weight:800;color:#81552d}
+/* Scratch overlay is layered above the coupon text. */
+.ears{font-size:5rem;animation:ears 1s infinite alternate}
+@keyframes ears{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.gift{font-size:6rem;cursor:pointer;transition:transform .2s}
+.gift:active{transform:scale(.9)}
+.slips{display:grid;gap:10px;width:100%}
+.slip{background:#fffdf8;border:1px solid #e8c8a9;border-radius:12px;padding:15px;box-shadow:0 4px 10px #9c704d18;text-align:left;animation:fade .4s ease}
+.letter{text-align:left;background:#fffdf8;border:2px solid #e8c8a9;border-radius:18px;padding:22px;width:100%;line-height:1.8;box-shadow:0 10px 30px #a76b4920}
+.stamp{display:inline-block;border:3px solid #d45c77;color:#d45c77;padding:8px 14px;transform:rotate(-7deg);font-weight:900;font-size:1.3rem;margin:12px 0}
+.wa{background:#218c58;box-shadow:0 5px 0 #12633d;text-decoration:none;color:white;border-radius:999px;padding:14px 20px;font-weight:800;display:inline-block}
+.wa:active{transform:translateY(4px);box-shadow:0 1px 0 #12633d}
+.heart{color:#e66b8c}
+@media(min-width:520px){main{padding-top:35px}}
+</style>
+</head>
+<body>
+<main>
+<section class="page active" id="p1">
+  <div class="card">
+    <div class="board">NARAZ HOON 😤<br> DISTURB MAT KARO</div>
+    <div class="door" id="door" role="button" aria-label="Darwaza knock karo">🚪</div>
+    <h1>Sorry… 💗</h1>
+    <p>“Tasneem, ek minute darwaza toh khol! Pata hai Faraz hoon… bas baar-baar knock karne do!”</p>
+    <p class="small">Darwaze par 3 baar tap karo.</p>
+    <div class="counter" id="doorCount">0 / 3</div>
+    <button id="knockBtn">Knock knock 🚪</button>
+  </div>
+</section>
+
+<section class="page" id="p2">
+  <div class="card">
+    <h1>Gusse ke baadal ☁️</h1>
+    <p>Pehle ye gusse ke baadal hatao… har baadal par tap karo!</p>
+    <div class="clouds" id="clouds">
+      <div class="cloud">☁️<span>Baadal 1</span></div><div class="cloud">☁️<span>Baadal 2</span></div>
+      <div class="cloud">☁️<span>Baadal 3</span></div><div class="cloud">☁️<span>Baadal 4</span></div>
+    </div>
+    <div class="counter" id="cloudCount">0 / 4</div>
+    <p class="small" id="cloudHint">Chalo, thoda sa gussa kam karte hain. 💕</p>
+  </div>
+</section>
+
+<section class="page" id="p3">
+  <div class="card">
+    <h1>Ek chhota sa inaam 🎁</h1>
+    <p>Tumhare liye ek chhota sa surprise… coupon ko scratch karke dekho!</p>
+    <div class="coupon">
+      <div class="couponText">🍦 ICE CREAM DATE 🍦<br><small>Bill mera + 2 ghante bina phone, sirf tum!</small></div>
+      <canvas id="scratch"></canvas>
+    </div>
+    <p class="small" id="scratchHint">Coupon ghiso — surprise andar hai!</p>
+    <button id="afterScratch" disabled>Aage chalo 💗</button>
+    <p class="small">Valid hamesha ke liye · Coupon No. 0001<br>Amma ki taraf se</p>
+  </div>
+</section>
+
+<section class="page" id="p4">
+  <div class="card">
+    <div class="ears">🙉</div>
+    <h1>Kaan pakad ke sorry!</h1>
+    <p>Galti ho gayi… ab dono kaan pakad kar dil se sorry. 🥺</p>
+    <button id="earsNext">Sorry accepted? Aage dekho 💗</button>
+  </div>
+</section>
+
+<section class="page" id="p5">
+  <div class="card">
+    <h1>Vaadon ka dabba 🎀</h1>
+    <p>Is gift box ko <b>4 baar</b> tap karo. Jaldi nahi khulega! 😌</p>
+    <div class="gift" id="gift">🎁</div>
+    <div class="counter" id="giftCount">0 / 4</div>
+    <div class="slips" id="slips"></div>
+    <button id="letterNext" disabled>Mafi patra kholo 💌</button>
+  </div>
+</section>
+
+<section class="page" id="p6">
+  <div class="letter">
+    <h2 style="text-align:center">💌 MAFI PATRA 💌</h2>
+    <p><b>Case No. 143 — Dil ki Adaalat</b></p>
+    <p><b>Aaropi:</b> Amma</p>
+    <p><b>Jurm:</b> Tumhe kal raat naraz karna aur tumhari baat theek se na samajhna.</p>
+    <p><b>Safai:</b> Mera iraada tumhe hurt karne ka nahi tha. Phir bhi agar meri wajah se bura laga, toh dil se maafi. Tumhari feelings mere liye important hain.</p>
+    <p><b>Faisla:</b> Pyaar se maafi maangi jaati hai… aur ek nayi shuruaat ki jaati hai. ❤️</p>
+    <div style="text-align:center"><div class="stamp">MAAF KAR DIYA!?</div></div>
+    <p style="text-align:center;font-weight:800">Ab WhatsApp par apna faisla bata dena. 🥹</p>
+  </div>
+  <a class="wa" id="waLink" target="_blank" rel="noopener">WhatsApp par jawab bhejo 💚</a>
+  <p class="small">Made with lots of sorry & lots of care <span class="heart">♥</span></p>
+</section>
+</main>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function show(n){
+  pages.forEach((p,i)=>p.classList.toggle('active',i===n));
+  window.scrollTo({top:0,behavior:'smooth'});
+  // The scratch card starts on a hidden page, so size its canvas only after it becomes visible.
+  if(n===2 && !cleared) requestAnimationFrame(setupCanvas);
+}
+let knocks=0;
+function knock(){
+  if(knocks>=3)return;
+  knocks++;const d=document.getElementById('door');d.classList.remove('bump');void d.offsetWidth;d.classList.add('bump');
+  document.getElementById('doorCount').textContent=`${knocks} / 3`;
+  if(knocks===3){document.getElementById('door').textContent='🚪✨';setTimeout(()=>show(1),650);}
+}
+document.getElementById('door').addEventListener('click',knock);
+document.getElementById('knockBtn').addEventListener('click',knock);
+let clouds=0;
+document.querySelectorAll('.cloud').forEach(c=>c.addEventListener('click',()=>{
+ if(c.classList.contains('gone'))return;c.classList.add('gone');clouds++;
+ document.getElementById('cloudCount').textContent=`${clouds} / 4`;
+ if(clouds===4){document.getElementById('cloudHint').textContent='Dekha! Aasmaan phir se saaf ho gaya. ☀️';setTimeout(()=>show(2),850);}
+}));
+document.getElementById('earsNext').addEventListener('click',()=>show(4));
+let taps=0;const gift=document.getElementById('gift');
+const promises=['Gussa gaye toh pehle sununga, phir bolunga.','Tumhari chhoti-chhoti baatein bhi yaad rakhunga.','Ladai kitni bhi ho, raat se pehle baat ho jayegi.','Tumhari muskurahat aur sukoon ka khayal rakhunga.'];
+gift.addEventListener('click',()=>{
+ if(taps>=4)return;taps++;document.getElementById('giftCount').textContent=`${taps} / 4`;
+ gift.textContent=taps===4?'🎁✨':'🎁';
+ const s=document.createElement('div');s.className='slip';s.textContent=`${taps}. ${promises[taps-1]}`;document.getElementById('slips').appendChild(s);
+ if(taps===4){gift.textContent='💝';document.getElementById('letterNext').disabled=false;}
+});
+document.getElementById('letterNext').addEventListener('click',()=>show(5));
+// Scratch-card canvas
+const canvas=document.getElementById('scratch'),ctx=canvas.getContext('2d');let drawing=false,cleared=false;
+function setupCanvas(){
+ const r=canvas.getBoundingClientRect();
+ if(!r.width || !r.height) return;
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ canvas.style.opacity='1';
+ ctx.fillStyle='#b9bdc8';ctx.fillRect(0,0,r.width,r.height);
+ ctx.fillStyle='#555d70';ctx.font='bold 18px Trebuchet MS';ctx.textAlign='center';ctx.fillText('YAHAN SCRATCH KARO ✨',r.width/2,r.height/2);
+ ctx.globalCompositeOperation='destination-out';
+}
+function point(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+function scratch(e){if(!drawing)return;const p=point(e);ctx.beginPath();ctx.arc(p.x,p.y,19,0,Math.PI*2);ctx.fill();checkScratch();}
+function checkScratch(){
+ if(cleared)return;const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let transparent=0;
+ for(let i=3;i<data.length;i+=32)if(data[i]<80)transparent++;
+ if(transparent/(data.length/128)>.36){cleared=true;canvas.style.opacity='0';document.getElementById('scratchHint').textContent='Surprise! Ek ice cream date — bill mera! 🍦';document.getElementById('afterScratch').disabled=false;}
+}
+canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e)});
+canvas.addEventListener('pointermove',scratch);canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+window.addEventListener('load',setupCanvas);window.addEventListener('resize',()=>{if(!cleared)setupCanvas()});
+document.getElementById('afterScratch').addEventListener('click',()=>show(3));
+const msg='Maine tumhari sorry website dekhi… 💗 Gussa thoda kam hua. Chalo, pyaar se baat karte hain. ❤️';
+document.getElementById('waLink').href='https://wa.me/919408179953?text='+encodeURIComponent(msg);
+</script>
+</body>
+</html>
